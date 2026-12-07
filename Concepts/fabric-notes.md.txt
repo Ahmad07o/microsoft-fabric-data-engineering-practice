@@ -1,0 +1,225 @@
+# Microsoft Fabric – Learning Notes
+
+This document contains the important Microsoft Fabric and Data Engineering concepts I have studied during my hands-on practice.
+
+## 1. Microsoft Fabric
+
+Microsoft Fabric is an end-to-end analytics platform that brings together data engineering, data integration, data warehousing, real-time analytics, and business intelligence.
+
+It provides different workloads in one unified environment.
+
+## 2. OneLake
+
+OneLake is the unified logical data lake for Microsoft Fabric.
+
+**Key points:**
+- Provides centralized storage for Fabric data.
+- Supports multiple Fabric workloads.
+- Built on Azure Data Lake Storage Gen2 technology.
+- Uses the Delta and Parquet ecosystem in Lakehouse scenarios.
+
+## 3. Lakehouse
+
+A Lakehouse combines capabilities of a data lake and a data warehouse.
+
+It allows us to store files and work with structured tables in one environment.
+
+**Lakehouse has two important areas:**
+- Files: Stores raw and other files such as CSV and Parquet.
+- Tables: Stores structured tables, typically using Delta Lake format.
+
+## 4. Data Factory
+
+Data Factory in Microsoft Fabric is used for data integration and orchestration.
+
+It helps move data from different sources into destinations such as a Lakehouse.
+
+Important components include:
+- Data Pipelines
+- Dataflow Gen2
+- Copy Data Activity
+- Lookup Activity
+- ForEach Activity
+
+## 5. Data Pipelines
+
+A Data Pipeline is used to orchestrate and automate data workflows.
+
+It can execute multiple activities in a defined sequence or based on dependencies.
+
+**Example:**
+
+```text
+Lookup Activity
+      |
+      v
+ForEach Activity
+      |
+      v
+Copy Data Activity
+```
+
+## 6. Lookup Activity
+
+Lookup Activity retrieves information from a data source.
+
+It can retrieve records or configuration values that can be used by other pipeline activities.
+
+**Example:** Retrieving a list of file names before processing them.
+
+## 7. ForEach Activity
+
+ForEach Activity iterates over a collection of items.
+
+**Example:** If we have five file names, ForEach can execute the same Copy Data activity for each file.
+
+## 8. Copy Data Activity
+
+Copy Data Activity moves data from a source to a destination.
+
+**Example:**
+
+```text
+Source: GitHub / Azure Data Lake Storage
+                |
+                v
+          Copy Data
+                |
+                v
+Destination: Fabric Lakehouse
+```
+
+## 9. Dataflow Gen2
+
+Dataflow Gen2 is a data transformation and preparation tool in Microsoft Fabric.
+
+It uses Power Query to clean, transform, and prepare data before loading it into a destination.
+
+Common transformations include:
+- Removing duplicates.
+- Removing null values.
+- Changing data types.
+- Splitting columns.
+- Merging queries.
+- Filtering rows.
+
+## 10. Parent Pipeline
+
+A parent pipeline is a pipeline that executes or orchestrates other pipelines.
+
+It helps organize multiple independent workflows under a central orchestration process.
+
+**Example:**
+
+```text
+             Parent Pipeline
+                    |
+          ---------------------
+          |         |         |
+          v         v         v
+       GitHub     ADLS     Dataflow
+      Pipeline   Pipeline   Workflow
+```
+
+## 11. Delta Lake
+
+Delta Lake is a storage framework that adds reliability and transaction capabilities to data lakes.
+
+Important features:
+- ACID transactions.
+- Schema enforcement.
+- Schema evolution.
+- Time travel.
+- Transaction log.
+
+In Microsoft Fabric Lakehouse tables, Delta Lake is used as the table format.
+
+## 12. Apache Parquet
+
+Parquet is a columnar storage file format designed for efficient analytical workloads.
+
+**Key points:**
+- Stores data by columns rather than rows.
+- Supports compression.
+- Efficient for analytical queries.
+- Commonly used in big data environments.
+
+## 13. Delta Lake vs Parquet
+
+| Parquet | Delta Lake |
+|---|---|
+| Columnar file format | Storage framework built on Parquet |
+| Stores data efficiently | Adds transaction management |
+| Does not provide its own transaction log | Uses a transaction log |
+| Common in analytics | Common in Lakehouse tables |
+
+**Important:** Delta Lake tables use Parquet data files along with a transaction log.
+
+## 14. Data Lineage
+
+Data lineage tracks the origin, movement, and transformation of data throughout its lifecycle.
+
+It helps us understand:
+- Where data comes from.
+- How data is transformed.
+- Where data is stored.
+- Which reports or other items depend on it.
+
+## 15. ADLS (Azure Data Lake Storage)
+
+Azure Data Lake Storage Gen2 is Microsoft's cloud storage service designed for large-scale analytics workloads.
+
+It supports hierarchical namespaces and is commonly used to store raw and processed data.
+
+It can act as a source for Microsoft Fabric ingestion pipelines.
+
+## 16. Data Ingestion
+
+Data ingestion is the process of collecting and moving data from different sources into a target storage system.
+
+**Example:**
+
+```text
+GitHub / ADLS / SQL Database
+             |
+             v
+       Data Ingestion
+             |
+             v
+       Fabric Lakehouse
+```
+
+## 17. ETL
+
+ETL stands for:
+
+- Extract: Retrieve data from a source.
+- Transform: Clean and modify the data.
+- Load: Store the processed data in a destination.
+
+**Example:**
+
+```text
+Extract → Transform → Load
+```
+
+## 18. ELT
+
+ELT stands for:
+
+- Extract: Retrieve data.
+- Load: Load it into the target system.
+- Transform: Transform it after loading.
+
+The main difference is when the transformation happens.
+
+---
+
+## My Practical Implementations
+
+1. Retrieved files from GitHub using Lookup, ForEach, and Copy Data activities.
+2. Ingested data from Azure Data Lake Storage into Microsoft Fabric.
+3. Performed transformations using Dataflow Gen2.
+4. Loaded transformed data into Lakehouse tables in Delta format.
+5. Created a parent pipeline to orchestrate the individual workflows.
+
